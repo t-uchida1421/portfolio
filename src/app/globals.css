@@ -120,9 +120,11 @@ h3 {
 }
 
 /* Motion. Everything is decorative, so it all stops for reduced motion. */
-@keyframes spin {
+/* Counterclockwise, following the logo's arrow. Not named "spin": that name
+   is Tailwind's built-in clockwise keyframes and would replace this one. */
+@keyframes emblem-spin {
   to {
-    transform: rotate(360deg);
+    transform: rotate(-360deg);
   }
 }
 @keyframes ticker {
@@ -201,7 +203,7 @@ h3 {
 }
 
 .anim-spin {
-  animation: spin 28s linear infinite;
+  animation: emblem-spin 28s linear infinite;
 }
 .anim-ticker {
   animation: ticker 60s linear infinite;
