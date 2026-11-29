@@ -5,7 +5,7 @@ import { hero, site } from "@/lib/site";
 export function Emblem({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={`size-32 overflow-hidden rounded-full md:size-40 ${className || "relative"}`}>
-      <svg viewBox="0 0 120 120" className="anim-spin absolute inset-0 size-full">
+      <svg viewBox="0 0 120 120" className="anim-spin absolute inset-0 size-full [animation-direction:reverse]">
         <defs>
           <path id="emblem-circle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" />
         </defs>
