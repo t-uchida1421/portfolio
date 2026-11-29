@@ -1,0 +1,17 @@
+/node_modules
+/.next/
+/out/
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+.netlify/
+*.tsbuildinfo
+next-env.d.ts
+
+# Project instructions for Claude: kept local, not published with the repo.
+CLAUDE.md
+
+# Original logo image (local source for public/logo.png and the favicons).
+logo-source.*

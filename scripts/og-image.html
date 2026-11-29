@@ -1,0 +1,147 @@
+<!-- Source of public/og.png (1200x630). Re-render with headless Chrome at 1200x630, e.g. a CDP screenshot of this file, when the design or logo changes. -->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&display=swap"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+      }
+      .c {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        color: #fff;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        background-color: #0d0d10;
+        background-image:
+          linear-gradient(rgb(255 255 255/0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgb(255 255 255/0.06) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .line {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 62%;
+      }
+      h1 {
+        position: absolute;
+        top: 44px;
+        right: 96px;
+        margin: 0;
+        writing-mode: vertical-rl;
+        font-weight: 900;
+        font-size: 36px;
+        line-height: 1.22;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+        text-shadow: 0 1px 14px rgb(13 13 16/0.5);
+      }
+      h1 .u {
+        text-orientation: upright;
+        letter-spacing: -0.08em;
+      }
+      .verbs {
+        position: absolute;
+        left: 72px;
+        top: 150px;
+        display: flex;
+        gap: 28px;
+        font-weight: 900;
+        font-size: 92px;
+        line-height: 1;
+      }
+      .role {
+        position: absolute;
+        left: 76px;
+        top: 84px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: rgb(255 255 255/0.75);
+      }
+      .url {
+        position: absolute;
+        left: 76px;
+        bottom: 52px;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 20px;
+        letter-spacing: 0.1em;
+        color: rgb(255 255 255/0.7);
+      }
+      .em {
+        position: absolute;
+        left: 500px;
+        bottom: 40px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="c">
+      <svg class="line" viewBox="0 0 400 300" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="a" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#2f3fe0" stop-opacity=".55" />
+            <stop offset="1" stop-color="#2f3fe0" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path id="p" fill="url(#a)" />
+        <path id="l" fill="none" stroke="#9aa4ff" stroke-width="3" vector-effect="non-scaling-stroke" />
+      </svg>
+      <p class="role" style="margin: 0; font-family: ui-monospace, Menlo, monospace; letter-spacing: 0.12em">
+        t-uchida.jp
+      </p>
+      <div class="verbs"><span>作る</span><span>測る</span><span>直す</span></div>
+      <div
+        style="
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          right: 0;
+          width: 40%;
+          background: linear-gradient(to left, rgb(13 13 16/0.7), rgb(13 13 16/0.3) 50%, transparent);
+        "
+      ></div>
+      <h1>作って終わりにしない<br /><span class="u">Web</span>制作から運用改善まで</h1>
+      <div class="em">
+        <svg viewBox="0 0 120 120" width="150" height="150">
+          <defs><path id="c" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" /></defs>
+          <circle cx="60" cy="60" r="59" fill="#fff" />
+          <text font-size="6.9" letter-spacing=".7" fill="#0d0d10" font-weight="700" font-family="sans-serif">
+            <textPath href="#c">WEB PRODUCTION ・ OPERATION ・ SEO / AIO ・ AUTOMATION ・</textPath>
+          </text>
+          <image href="../public/logo.png" x="35" y="39.35" width="50" height="41.3" />
+        </svg>
+      </div>
+    </div>
+    <script>
+      // Same shape family as the hero chart: a seeded wave, drawn once.
+      let s = 7;
+      const r = () => {
+        s = (s * 16807) % 2147483647;
+        return s / 2147483647;
+      };
+      const n = 60,
+        v = [];
+      for (let i = 0; i < n; i++) v.push(0.45 + 0.25 * Math.sin(i / 6) + 0.18 * r() + (i / n) * 0.15);
+      const mx = Math.max(...v),
+        mn = Math.min(...v);
+      const pts = v.map((y, i) => [(i / (n - 1)) * 400, 300 - ((y - mn) / (mx - mn)) * 300 * 0.7 - 30]);
+      const d = pts.map(([x, y], i) => (i ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1)).join("");
+      document.getElementById("l").setAttribute("d", d);
+      document.getElementById("p").setAttribute("d", d + "L400,300L0,300Z");
+    </script>
+  </body>
+</html>

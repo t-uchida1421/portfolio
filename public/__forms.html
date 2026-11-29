@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>forms</title>
+  </head>
+  <body>
+    <!-- Netlify Forms detection only. The real form on /contact/ posts here
+         with fetch. Field names must match src/app/contact/ContactForm.tsx. -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input type="email" name="email" />
+      <select name="category"><option>-</option></select>
+      <textarea name="message"></textarea>
+      <input type="checkbox" name="agree" value="yes" />
+    </form>
+  </body>
+</html>
